@@ -136,8 +136,8 @@ def serve_root():
 
 @app.get("/{filename:path}")
 def serve_static(filename: str):
-    if filename.startswith("api/"):
-        raise HTTPException(status_code=404, detail="API endpoint not found.")
+    if filename.startswith("api/") or ".." in filename or filename.endswith((".py", ".env", ".toml", ".md")):
+        raise HTTPException(status_code=404, detail="Not found.")
     resolved = (settings.web_dir / filename).resolve()
     try:
         resolved.relative_to(settings.web_dir.resolve())
@@ -145,4 +145,4 @@ def serve_static(filename: str):
         raise HTTPException(status_code=403, detail="Forbidden.") from exc
     if resolved.is_file():
         return FileResponse(str(resolved))
-    return FileResponse(str(settings.web_dir / "index.html"))
+    raise HTTPException(status_code=404, detail="Static file not found.")
