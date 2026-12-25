@@ -1,0 +1,9 @@
+[project]
+name = "agentlens"
+version = "1.0.0"
+description = "Agentic RAG, Tool-Calling, Context Engineering & LLM Evaluation Workbench"
+requires-python = ">=3.10"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"

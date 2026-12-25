@@ -1,0 +1,9 @@
+run_id,prompt_version,latency_ms,input_tokens,output_tokens,faithfulness,cost_usd
+r-001,v1-basic,1420,980,210,0.61,0.00018
+r-002,v1-basic,1690,1040,260,0.58,0.00021
+r-003,v2-fewshot-cot,1180,1120,240,0.78,0.00021
+r-004,v2-fewshot-cot,1310,1150,255,0.81,0.00022
+r-005,v3-react-grounded,940,860,195,0.92,0.00016
+r-006,v3-react-grounded,1050,890,210,0.94,0.00017
+r-007,v3-react-grounded,880,820,185,0.91,0.00016
+r-008,v3-react-grounded,2890,940,230,0.89,0.00019
